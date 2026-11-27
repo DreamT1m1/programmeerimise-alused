@@ -31,7 +31,7 @@ if isJuku:
     age = input("Sisestage oma vanus: ")
     if age.isdigit():
         age = int(age)
-        ticket: str
+        ticket: str = ""
         if age < 6:
             ticket = "tasuta"
         elif age in range(6, 15):
@@ -68,25 +68,30 @@ else:
     print("Kahju, aga te ei saa pinginaabriteks")
 
 # 3. Remont - Tase 2
+"""
+Küsi toa pikkus ja laius ning arvuta põranda pindala.
+Küsi, kas kasutaja soovib remonti teha.
+Kui jah, küsi ruutmeetri hind ja arvuta põranda hind.
+Küsi ka, kas remonti teeb professionaal: siis küsi töö hind ruutmeetri kohta ja arvuta koguhind koos tööga.
+"""
 print("\nÜlesanne nr.3 - Remont\n")
 width, length = input("Sisestage ristülikulise toa laius: "), input("Sisestage ristülikulise toa pikkus: ")
 if width.isdigit() and length.isdigit():
     width, length = float(width), float(length)
-else:
-    print("Sisestasite mõned vigased andmed!")
-
-do_repair = input("Soovite remondi teha? (jah/ei): ")
-if do_repair in ["jah", "j", ""]:
-    price_per_sqr_meter = input("Sisestage hind ühe ruutmetri eest: ")
-    price_prof = 1
-    if input("Kas tööd hakkab tegema professionaal? ") in ["jah", "j", ""]:
-        price_prof = float(input("Sisestage palju maksab professionaali tehtud ruutmeeter: "))
-    try:
-        print(f"Remont maksab: {round(width * length * float(price_per_sqr_meter) * price_prof, 2)}$")
-    except ValueError:
-        print(INPUT_ERROR_MSG)
-elif do_repair != "no":
-    print("Pidite sisestama kas 'jah' või 'ei'")
+    do_repair = input("Soovite remondi teha? (jah/ei): ")
+    if do_repair in ["jah", "j", ""]:
+        price_per_sqr_meter = input("Sisestage hind ühe ruutmetri eest: ")
+        price_prof = 1
+        if input("Kas tööd hakkab tegema professionaal? ") in ["jah", "j", ""]:
+            price_prof = float(input("Sisestage palju maksab professionaali tehtud ruutmeeter: "))
+        try:
+            print(f"Remont maksab: {round(width * length * float(price_per_sqr_meter) * price_prof, 2)}$")
+        except ValueError:
+            print(INPUT_ERROR_MSG)
+    elif do_repair != "no":
+        print("Pidite sisestama kas 'jah' või 'ei'")
+    else:
+        print("Sisestasite mõned vigased andmed!")
    
 # 4. Allahindlus - Tase 1
 """
@@ -152,18 +157,19 @@ Vale soo korral kuva veateade.
 """
 print("\nTask nr. 7 - Pikkus ja sugu\n")
 
-gender = input("Nüüd sisestage, kas olete mees või naine (m/n): ")
-if gender.lower() in ["m", "mees"]:
-    print("Siis teie jaoks uudiseid pole")
-elif gender.lower() in ["n", "naine"]:
-    if tall < 151:
-        print("Te ei ole piisavalt pikk")
-    elif tall in range(151, 175):
-        print("Olete piisavalt pikk")
+if isinstance(tall, int):
+    gender = input("Nüüd sisestage, kas olete mees või naine (m/n): ")
+    if gender.lower() in ["m", "mees"]:
+        print("Siis teie jaoks uudiseid pole")
+    elif gender.lower() in ["n", "naine"]:
+        if tall < 151:
+            print("Te ei ole piisavalt pikk")
+        elif tall in range(151, 175):
+            print("Olete piisavalt pikk")
+        else:
+            print("Olete ülipikk!")
     else:
-        print("Olete ülipikk!")
-else:
-    print(INPUT_ERROR_MSG)
+        print(INPUT_ERROR_MSG)
 
 # 8. Poes - Tase 3
 """
@@ -176,10 +182,14 @@ Lõpus kuva tšekk: toode, kogus, hind, summa ja kõige all kogusumma.
 print("\nÜlesanne nr. 8 - Poes\n")
 was_error: bool = False
 receipt: float = 0
-yes_options: list = ["jah", "j", ""]
+yes_options: list[str] = ["jah", "j", ""]
+
+# Iga toode jaoks tuleb üks ja sama plokk, kus küsitakse selle ostmise soovi kohta.
+# Kui vastus on jaatav, küsitakse ka kogus ning lisatakse lõpphind arvesse
+milk:int = 0
+MILK_PRICE: float = round(rand_float(0.5, 3), 2) 
 if input("Soovite piima osta? ") in yes_options:
     try: 
-        MILK_PRICE: float = round(rand_float(0.5, 3), 2) 
         milk = int(input("Palju piimapakke ostate? "))
         if milk < 0:
             milk = 0
@@ -187,12 +197,12 @@ if input("Soovite piima osta? ") in yes_options:
     except ValueError:
         print(INPUT_ERROR_MSG)
         was_error = True
-else:
-    milk = 0
-    MILK_PRICE = 0
+
+
+white_bread = 0
+WHITE_BREAD_PRICE: float = round(rand_float(0.5, 3), 2)
 if input("Soovite saia osta? ") in yes_options:
     try:
-        WHITE_BREAD_PRICE: float = round(rand_float(0.5, 3), 2)
         white_bread = int(input("Palju saiapakke soovite osta? "))
         if white_bread < 0:
             white_bread = 0
@@ -200,12 +210,12 @@ if input("Soovite saia osta? ") in yes_options:
     except ValueError:
         print(INPUT_ERROR_MSG)
         was_error = True
-else:
-    white_bread = 0
-    WHITE_BREAD_PRICE = 0
+
+
+bread = 0
+BREAD_PRICE: float = round(rand_float(0.5, 3), 2)
 if input("Soovite leiba osta? ") in yes_options:
     try:
-        BREAD_PRICE: float = round(rand_float(0.5, 3), 2)
         bread = int(input("Palju soovite leibapakke osta? "))
         if bread < 0:
             bread = 0
@@ -213,12 +223,12 @@ if input("Soovite leiba osta? ") in yes_options:
     except ValueError:
         print(INPUT_ERROR_MSG)
         was_error = True
-else:
-    bread = 0
-    BREAD_PRICE = 0
+
+
+eggs = 0
+EGGS_PRICE: float = round(rand_float(0.5, 3), 2) 
 if input("Soovite munasid osta? ") in yes_options:
     try:
-        EGGS_PRICE: float = round(rand_float(0.5, 3), 2) 
         eggs = int(input("Palju munapakke soovite osta? "))
         if eggs < 0:
             eggs = 0
@@ -226,12 +236,12 @@ if input("Soovite munasid osta? ") in yes_options:
     except ValueError:
         print(INPUT_ERROR_MSG)
         was_error = True
-else:
-    eggs = 0
-    EGGS_PRICE = 0
+
+
+pasta = 0
+PASTA_PRICE: float = round(rand_float(0.5, 3), 2) 
 if input("Soovite makaroone osta? ") in yes_options:
     try:
-        PASTA_PRICE: float = round(rand_float(0.5, 3), 2) 
         pasta = int(input("Palju makaroonipakke soovite osta? "))
         if pasta < 0:
             pasta = 0
@@ -239,9 +249,6 @@ if input("Soovite makaroone osta? ") in yes_options:
     except ValueError:
         print(INPUT_ERROR_MSG)
         was_error = True
-else:
-    pasta = 0
-    PASTA_PRICE = 0
 
 if not was_error:
     print("------")
