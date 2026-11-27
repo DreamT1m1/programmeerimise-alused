@@ -67,7 +67,7 @@ if correct_names and first_name[0] == second_name[0]:
 else:
     print("Kahju, aga te ei saa pinginaabriteks")
 
-# 3. Remont
+# 3. Remont - Tase 2
 print("\nÜlesanne nr.3 - Remont\n")
 width, length = input("Sisestage ristülikulise toa laius: "), input("Sisestage ristülikulise toa pikkus: ")
 if width.isdigit() and length.isdigit():
