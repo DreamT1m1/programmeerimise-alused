@@ -1,18 +1,21 @@
 from time import sleep
 
 
-print("LAST SHIFT")
-sleep(1)
-print("Console adventure · Atmospheric mystery")
-sleep(1)
+DEFAULT_SLEEP_TIME = 2;
 
-name = input("May I know Your name? ")
+print("LAST SHIFT")
+sleep(DEFAULT_SLEEP_TIME)
+print("Console adventure · Atmospheric mystery")
+sleep(DEFAULT_SLEEP_TIME)
+
+name = input("May I know Your name? ").capitalize().strip()
 print(".", end="", flush=True)
 sleep(1)
 print(".", end="", flush=True)
 sleep(1)
-print(".", flush=True)
+print(".", end="", flush=True)
 sleep(1)
+print()
 print("However. I won't need it in the game.")
 
 YES_OPTS = ["yes", "y", ""]
@@ -125,7 +128,7 @@ def show_maintance_panel():
            +--------------------------------+
               """)
 
-if input("Start the game? (y/n) ") in YES_OPTS:
+while input("Start the game? (y/n) ") in YES_OPTS:
     print("""
       .---------------------------.
       |       LAST  CALL          |
@@ -133,7 +136,7 @@ if input("Start the game? (y/n) ") in YES_OPTS:
       |      [ 23:47 AM ]         |
       '---------------------------'
           """)
-    sleep(1)
+    sleep(DEFAULT_SLEEP_TIME)
     # PRINTING INTRO
     print("""
             It is 11:47 PM.
@@ -170,48 +173,48 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             
     sleep(10)
     show_radio_room_map()
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("There's some stuff for You to inspect")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("Remember: there's no so much time.")
-    sleep(1)
+    sleep(DEFAULT_SLEEP_TIME)
     print("So think carefully💀")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("1 - Radio receiver")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("2 - Desk")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("3 - Clock")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("4 - Microphone\n")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     try:
         choice = int(input("What You gonna explore? (1/2/3/4) "))
         if choice == 1:
             print("The receiver is still powered on. The frequency indicator is moving on its own.")
-            sleep(1)
+            sleep(DEFAULT_SLEEP_TIME)
         # THIS WILL AFFECT THE ENDING
         elif choice == 2:
             print("The desk is covered with old shift reports and coffee stains.\nThere is a key lying on it.")
             if input("Take the key? (y/n) ") in YES_OPTS:
                 print("You've taken the key. You now don't know what door does it unlock")
                 has_archive_key = True
-            sleep(1)
+            sleep(DEFAULT_SLEEP_TIME)
         elif choice == 3:
             print("11:47. The clock hasn't moved in a long time.")
-            sleep(1)
+            sleep(DEFAULT_SLEEP_TIME)
         elif choice == 4:
             print("An old microphone connected to the main broadcast system. The red light is off")
-            sleep(1)
+            sleep(DEFAULT_SLEEP_TIME)
         else:
             print("Bruh...")
-            sleep(1)
+            sleep(DEFAULT_SLEEP_TIME)
         print("Moving to the next room")
     except ValueError:
         print("You seem like You've worked too much or something")
-        sleep(1)
+        sleep(DEFAULT_SLEEP_TIME)
         print("Well. Let's pretend You decided to move to the next room")
-    sleep(1)
+    sleep(DEFAULT_SLEEP_TIME)
 
     # PRINTING CORIDOR'S DESCRIPTION 
     print("""
@@ -235,13 +238,13 @@ if input("Start the game? (y/n) ") in YES_OPTS:
     sleep(10)
     # INSPECTING CORIDOR
     print("You look around and see something You can interract with.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("1 - Archive Door")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("2 - Generator Door")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("3 - Ceiling Light\n")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     # CHOOSING WHERE TO GO
     try:
         choice = int(input("What You gonna explore? (1/2/3) "))
@@ -249,6 +252,7 @@ if input("Start the game? (y/n) ") in YES_OPTS:
         if choice == 3:
             print("The fluorescent lamp flickers, then briefly goes dark.\nWhen it comes back on, the hallway seems slightly longer than before.")
             print("There's nothing You can do with it.\nYou also cannot unlock the Archive Door unless You have the key.\nSo moving to Generator Room.")
+            sleep(DEFAULT_SLEEP_TIME)
         #STRAIGHT TO GENERATOR ROOM
         elif choice == 2:
             print("Going to the Generator Room")
@@ -256,26 +260,26 @@ if input("Start the game? (y/n) ") in YES_OPTS:
         elif choice == 1:
             if has_archive_key:
                 print("You remeber You picked some key in previous room.")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
                 print("And the door is unlocked now. Entering the Archive.")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
                 go_to_archive = True
             else:
                 print("It's strange but the door is locked.")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
                 print("You don't have anything to unlock it...")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
                 print("So... There's nothing left. Entering the Generator Room")
         else:
             print("You don't even know where to go.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Well... Just going to the Generator Room")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
     except ValueError:
         print("You can't read, can You?")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("Let's go to the Generator Room")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
 
     #BRANCH - ARCHIVE
     if go_to_archive:
@@ -303,15 +307,15 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             show_archive_map()
             sleep(5)
             print("Again there's a lot of stuff You wanna explore.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("1 - Telephone")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("2 - Cabinet")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("3 - Handwritten Note")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("4 - Shelves\n")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             try:
                 choice = int(input("What You gonna check? (1/2/3/4) "))
                 #TELEPHONE
@@ -368,42 +372,42 @@ if input("Start the game? (y/n) ") in YES_OPTS:
                           """)
                     sleep(5)
                 print("You don't have much time left. Moving to the next room.")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
             except ValueError:
                 print("What did You...")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
                 print("Neverming.")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
                 print("Just moving to the next room.")
-                sleep(3)
+                sleep(DEFAULT_SLEEP_TIME)
 
     #IF YOU FOUND CASSETE BEFORE
     if has_cassete_17:
         print("You've found this strange cassete.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("So You decide to play it. That's why You return to the first room.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         show_radio_room_map()
-        sleep(5)
+        sleep(DEFAULT_SLEEP_TIME)
         print("You insert the cassette into player.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("The machine clicks.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("Static fills the room.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("Two voices emerge from the recording.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("'The signal isn't coming from outside.'")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("'Then where is it coming from?'")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("The station itself.")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         cassete_played = True
         print("And now...")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
         print("You're moving to the Generator Room")
-        sleep(3)
+        sleep(DEFAULT_SLEEP_TIME)
 
     #THE GENERATOR ROOM
     # PRINTING GENERATOR ROOM DESCRIPTION
@@ -423,15 +427,15 @@ if input("Start the game? (y/n) ") in YES_OPTS:
         """)
     sleep(10)
     show_generator_room_map()
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("Again You start looking what You can do here.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("1 - Generator")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("2 - Control Panel")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("3 - Toolbox\n")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     try:
         choice = int(input("So... Choose wisely: "))
         #GENERATOR
@@ -442,7 +446,7 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             Without a working fuse, you can't restore
             power to the station.
                   """)
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
         #CONTROL PANEL
         elif choice == 2:
             print("""
@@ -450,16 +454,16 @@ if input("Start the game? (y/n) ") in YES_OPTS:
 
             Its wiring looks old but surprisingly intact.
                   """)
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
         #TOOLBOX. WILL AFFECT ENDING
         elif choice == 3:
             print("""
             Inside the toolbox, you find a screwdriver
             and a spare fuse.
                   """)
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Now You understand You can do something.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("""
             You insert the fuse and close the panel.
 
@@ -478,13 +482,13 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             sleep(10)
     except ValueError:
        print("Can You just be more careful? ")
-       sleep(3)
+       sleep(DEFAULT_SLEEP_TIME)
        print("Well. Doesn't really matter now.")
-       sleep(3)
+       sleep(DEFAULT_SLEEP_TIME)
     print("Now moving to the final location...", end=" ", flush=True)
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("Rooftop")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     #ROOFTOP
     #PRINTING DESCRIPTION
     print("""
@@ -512,69 +516,70 @@ if input("Start the game? (y/n) ") in YES_OPTS:
           """)
     sleep(10)
     show_rooftop_map()
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("And here You are. The rooftop...")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("You understand the Antenna is too heavy.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("So You can't stop it manually")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("Its metal frame vibrates with a strange electrical hum.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("You notice that the movement seems to follow the rhythm of the voice.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("Something is transmitting through it...")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("You see a transmitter. And You have to interract with it.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("Inside, you can see several switches, wires and a small transmitter unit")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("A warning label reads:")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("DO NOT INTERRUPT THE TRANSMISSION.")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
     print("There are main controls:")
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME) 
+    print("1 - [ MANUAL OVERRIDE ]", end=" ", flush=True)
+    sleep(DEFAULT_SLEEP_TIME)
     if has_screwdriver:
-        print("[ ANTENNA (Disconnect)]", end=" ", flush=True)
-    sleep(3)
-    print("[ MANUAL OVERRIDE ]")
-    sleep(3)
+        print("2 - [ ANTENNA (Disconnect)]", end=" ", flush=True)
+    sleep(DEFAULT_SLEEP_TIME)
+    print()
     show_maintance_panel()
-    sleep(3)
+    sleep(DEFAULT_SLEEP_TIME)
 
     try: 
         #SECRET ENDING: THE LAST SHIFT
         if cassete_played and has_fuse:
             print("Before touching any of controls, You remember You found:")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("CASSETTE", end=" ", flush=True)
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("FUSE")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("So... You decide to stop the transmission.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You examine the transmitter.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You decide not to start the broadcast manually.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You take Cassette 17 from Your inventory.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("The transmitter has an old cassette slot.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You insert the tape and start recording.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You... Do not speak...")
-            sleep(5)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You've reached the best ending: THE LAST SHIFT")
-            sleep(5)
+            sleep(DEFAULT_SLEEP_TIME)
             print(f"Congrats, {name} ;)")
 
         choice = int(input("So... What will You choose? (Enter a number) ")) 
         #ENDING: ANSWER
-        if choice == 3:
+        if choice == 1:
             print("You chose... MANUAL OVERRIDE")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             if answered_phone:
                 print("""
             You activate the manual override.
@@ -595,12 +600,12 @@ if input("Start the game? (y/n) ") in YES_OPTS:
                       """)
             sleep(5)
             print("The next morning, the radio station continues broadcasting as usual.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Nobody reports anything unusual.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("The shift log contains a new entry.")
             sleep(5)
-            print("OPERATOR: UNKOWN")
+            print("OPERATOR: UNKNOWN")
             sleep(5)
             print("STATUS: MISSING")
             sleep(5)
@@ -611,35 +616,46 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             print("Is still waiting for the answer...")
             print(5)
             print("You've reached BAD ending: ANSWER")
+            sleep(DEFAULT_SLEEP_TIME)
         #ENDING: SILENCE
-        if choice == 2: 
+        elif choice == 2: 
             print("You take the screwdriver and open the maintenance panel.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Inside, several cables connect the transmitter to the antenna.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You locate the main transmission line")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("The moment you begin loosening the connector, the voice becomes louder.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Wait...")
             sleep(5)
             print("You return to the control room and collect your stuff.")
-            print(3)
+            print(DEFAULT_SLEEP_TIME)
             print("The clock above the door finally starts moving again.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("06:00 AM")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Your shift is over.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("You leave the building without looking back.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("A few days later, the radio station is permanently shut down.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("Nobody evers asks what happened that night.")
-            sleep(3)
+            sleep(DEFAULT_SLEEP_TIME)
             print("And nobody ever hears that voice again...")
             sleep(5)
-            print("You've reached a SAFE ending: SILENCE")    
+            print("You've reached a SAFE ending: SILENCE") 
+            sleep(DEFAULT_SLEEP_TIME)
+        else:
+            print("This number is not even in the list...")
+            sleep(DEFAULT_SLEEP_TIME)
+            print("So... What we gonna do with You...?")
+            sleep(DEFAULT_SLEEP_TIME)
+            print("You know...")
+            sleep(DEFAULT_SLEEP_TIME)
+            print("Just be more accurate next time")
+            sleep(DEFAULT_SLEEP_TIME)
     except ValueError:
         print("Bro, U dead.💩")
 
