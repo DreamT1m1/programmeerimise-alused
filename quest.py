@@ -1,7 +1,7 @@
 from time import sleep
 
 
-print("LAST CALL")
+print("LAST SHIFT")
 sleep(1)
 print("Console adventure · Atmospheric mystery")
 sleep(1)
@@ -172,19 +172,19 @@ if input("Start the game? (y/n) ") in YES_OPTS:
     show_radio_room_map()
     sleep(3)
     print("There's some stuff for You to inspect")
-    sleep(1)
+    sleep(3)
     print("Remember: there's no so much time.")
     sleep(1)
     print("So think carefully💀")
-    sleep(1)
+    sleep(3)
     print("1 - Radio receiver")
-    sleep(1)
+    sleep(3)
     print("2 - Desk")
-    sleep(1)
+    sleep(3)
     print("3 - Clock")
-    sleep(1)
+    sleep(3)
     print("4 - Microphone\n")
-    sleep(1)
+    sleep(3)
     try:
         choice = int(input("What You gonna explore? (1/2/3/4) "))
         if choice == 1:
@@ -235,13 +235,13 @@ if input("Start the game? (y/n) ") in YES_OPTS:
     sleep(10)
     # INSPECTING CORIDOR
     print("You look around and see something You can interract with.")
-    sleep(1)
+    sleep(3)
     print("1 - Archive Door")
-    sleep(1)
+    sleep(3)
     print("2 - Generator Door")
-    sleep(1)
+    sleep(3)
     print("3 - Ceiling Light\n")
-    sleep(1)
+    sleep(3)
     # CHOOSING WHERE TO GO
     try:
         choice = int(input("What You gonna explore? (1/2/3) "))
@@ -256,26 +256,26 @@ if input("Start the game? (y/n) ") in YES_OPTS:
         elif choice == 1:
             if has_archive_key:
                 print("You remeber You picked some key in previous room.")
-                sleep(1)
+                sleep(3)
                 print("And the door is unlocked now. Entering the Archive.")
-                sleep(1)
+                sleep(3)
                 go_to_archive = True
             else:
                 print("It's strange but the door is locked.")
-                sleep(1)
+                sleep(3)
                 print("You don't have anything to unlock it...")
-                sleep(1)
+                sleep(3)
                 print("So... There's nothing left. Entering the Generator Room")
         else:
             print("You don't even know where to go.")
-            sleep(1)
+            sleep(3)
             print("Well... Just going to the Generator Room")
-        sleep(1)
+        sleep(3)
     except ValueError:
         print("You can't read, can You?")
-        sleep(1)
+        sleep(3)
         print("Let's go to the Generator Room")
-        sleep(1)
+        sleep(3)
 
     #BRANCH - ARCHIVE
     if go_to_archive:
@@ -303,15 +303,15 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             show_archive_map()
             sleep(5)
             print("Again there's a lot of stuff You wanna explore.")
-            sleep(1)
+            sleep(3)
             print("1 - Telephone")
-            sleep(1)
+            sleep(3)
             print("2 - Cabinet")
-            sleep(1)
+            sleep(3)
             print("3 - Handwritten Note")
-            sleep(1)
+            sleep(3)
             print("4 - Shelves\n")
-            sleep(1)
+            sleep(3)
             try:
                 choice = int(input("What You gonna check? (1/2/3/4) "))
                 #TELEPHONE
@@ -373,37 +373,37 @@ if input("Start the game? (y/n) ") in YES_OPTS:
                 print("What did You...")
                 sleep(3)
                 print("Neverming.")
-                sleep(1)
+                sleep(3)
                 print("Just moving to the next room.")
-                sleep(1)
+                sleep(3)
 
     #IF YOU FOUND CASSETE BEFORE
     if has_cassete_17:
         print("You've found this strange cassete.")
-        sleep(2)
+        sleep(3)
         print("So You decide to play it. That's why You return to the first room.")
-        sleep(2)
+        sleep(3)
         show_radio_room_map()
         sleep(5)
         print("You insert the cassette into player.")
-        sleep(2)
+        sleep(3)
         print("The machine clicks.")
-        sleep(2)
+        sleep(3)
         print("Static fills the room.")
-        sleep(2)
+        sleep(3)
         print("Two voices emerge from the recording.")
-        sleep(2)
+        sleep(3)
         print("'The signal isn't coming from outside.'")
-        sleep(2)
+        sleep(3)
         print("'Then where is it coming from?'")
-        sleep(2)
+        sleep(3)
         print("The station itself.")
-        sleep(2)
+        sleep(3)
         cassete_played = True
         print("And now...")
-        sleep(2)
+        sleep(3)
         print("You're moving to the Generator Room")
-        sleep(2)
+        sleep(3)
 
     #THE GENERATOR ROOM
     # PRINTING GENERATOR ROOM DESCRIPTION
@@ -423,15 +423,15 @@ if input("Start the game? (y/n) ") in YES_OPTS:
         """)
     sleep(10)
     show_generator_room_map()
-    sleep(1)
+    sleep(3)
     print("Again You start looking what You can do here.")
-    sleep(1)
+    sleep(3)
     print("1 - Generator")
-    sleep(1)
+    sleep(3)
     print("2 - Control Panel")
-    sleep(1)
+    sleep(3)
     print("3 - Toolbox\n")
-    sleep(1)
+    sleep(3)
     try:
         choice = int(input("So... Choose wisely: "))
         #GENERATOR
@@ -481,6 +481,10 @@ if input("Start the game? (y/n) ") in YES_OPTS:
        sleep(3)
        print("Well. Doesn't really matter now.")
        sleep(3)
+    print("Now moving to the final location...", end=" ", flush=True)
+    sleep(3)
+    print("Rooftop")
+    sleep(3)
     #ROOFTOP
     #PRINTING DESCRIPTION
     print("""
@@ -529,7 +533,7 @@ if input("Start the game? (y/n) ") in YES_OPTS:
     sleep(3)
     print("DO NOT INTERRUPT THE TRANSMISSION.")
     sleep(3)
-    print("There are three main controls:")
+    print("There are main controls:")
     sleep(3)
     if has_screwdriver:
         print("[ ANTENNA (Disconnect)]", end=" ", flush=True)
@@ -539,14 +543,12 @@ if input("Start the game? (y/n) ") in YES_OPTS:
     show_maintance_panel()
     sleep(3)
 
-    try:
-        choice = int(input("So... What will You choose? (Enter a number) ")) 
-        
+    try: 
         #SECRET ENDING: THE LAST SHIFT
         if cassete_played and has_fuse:
             print("Before touching any of controls, You remember You found:")
             sleep(3)
-            print("CASSETTE", end=" ")
+            print("CASSETTE", end=" ", flush=True)
             sleep(3)
             print("FUSE")
             sleep(3)
@@ -567,6 +569,8 @@ if input("Start the game? (y/n) ") in YES_OPTS:
             print("You've reached the best ending: THE LAST SHIFT")
             sleep(5)
             print(f"Congrats, {name} ;)")
+
+        choice = int(input("So... What will You choose? (Enter a number) ")) 
         #ENDING: ANSWER
         if choice == 3:
             print("You chose... MANUAL OVERRIDE")
