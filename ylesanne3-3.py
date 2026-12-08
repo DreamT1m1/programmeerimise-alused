@@ -17,11 +17,11 @@ else:
     paaris = 0 # Tühikud puudusid. "==" asemel peaks olema "="
     paaritu = 0 # "==" asemel peaks olema "="
     while b > 0: # Oli ";". Peaks olema ":"
-            if b % 2 == 0: # "=" asemel peaks olema "=="
-                    paaris =+ 1
-            else:
-                    paaritu =+ 1
-            b //= 10 # Kirjutasin lühivariand b = b // 10
+        if b % 2 == 0: # "=" asemel peaks olema "=="
+            paaris =+ 1
+        else:
+            paaritu =+ 1
+        b //= 10 # Kirjutasin lühivariand b = b // 10
     
     print("Paaris:", paaris)
     print("Paaritu:", paaritu)
