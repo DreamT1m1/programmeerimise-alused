@@ -1,21 +1,14 @@
 from time import sleep
 
 
-DEFAULT_SLEEP_TIME = 2;
+DEFAULT_SLEEP_TIME = 1;
 
 print("LAST SHIFT")
 sleep(DEFAULT_SLEEP_TIME)
 print("Console adventure · Atmospheric mystery")
 sleep(DEFAULT_SLEEP_TIME)
 
-name = input("May I know Your name? ")
-while True:
-    if not name.isalpha():
-        name = input("Name must containt only alphabetic symbols. Reenter: ")
-    else:
-        name = name.capitalize().strip()
-        break
-
+name = input("May I know Your name? ").capitalize().strip()
 print(".", end="", flush=True)
 sleep(1)
 print(".", end="", flush=True)
@@ -138,7 +131,7 @@ def show_maintance_panel():
 while input("Start the game? (y/n) ") in YES_OPTS:
     print("""
       .---------------------------.
-      |       LAST  SHIFT         |
+      |       LAST  CALL          |
       |                           |
       |      [ 23:47 AM ]         |
       '---------------------------'
@@ -581,88 +574,90 @@ while input("Start the game? (y/n) ") in YES_OPTS:
             print("You've reached the best ending: THE LAST SHIFT")
             sleep(DEFAULT_SLEEP_TIME)
             print(f"Congrats, {name} ;)")
+            sleep(DEFAULT_SLEEP_TIME)
 
-        choice = int(input("So... What will You choose? (Enter a number) ")) 
-        #ENDING: ANSWER
-        if choice == 1:
-            print("You chose... MANUAL OVERRIDE")
-            sleep(DEFAULT_SLEEP_TIME)
-            if answered_phone:
-                print("""
-            You activate the manual override.
-
-            The microphone indicator turns red.
-
-            A familiar voice speaks through the transmitter.
-
-            "You're finally here."
-                      """)
-            else:
-                print("""
-            A voice emerges from the speakers.
-
-            "Who are you?"
-
-            It sounds almost human.
-                      """)
-            sleep(5)
-            print("The next morning, the radio station continues broadcasting as usual.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("Nobody reports anything unusual.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("The shift log contains a new entry.")
-            sleep(5)
-            print("OPERATOR: UNKNOWN")
-            sleep(5)
-            print("STATUS: MISSING")
-            sleep(5)
-            print("Somewhere in the static")
-            sleep(5)
-            print("Your voice")
-            sleep(5)
-            print("Is still waiting for the answer...")
-            print(5)
-            print("You've reached BAD ending: ANSWER")
-            sleep(DEFAULT_SLEEP_TIME)
-        #ENDING: SILENCE
-        elif choice == 2: 
-            print("You take the screwdriver and open the maintenance panel.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("Inside, several cables connect the transmitter to the antenna.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("You locate the main transmission line")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("The moment you begin loosening the connector, the voice becomes louder.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("Wait...")
-            sleep(5)
-            print("You return to the control room and collect your stuff.")
-            print(DEFAULT_SLEEP_TIME)
-            print("The clock above the door finally starts moving again.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("06:00 AM")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("Your shift is over.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("You leave the building without looking back.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("A few days later, the radio station is permanently shut down.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("Nobody evers asks what happened that night.")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("And nobody ever hears that voice again...")
-            sleep(5)
-            print("You've reached a SAFE ending: SILENCE") 
-            sleep(DEFAULT_SLEEP_TIME)
         else:
-            print("This number is not even in the list...")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("So... What we gonna do with You...?")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("You know...")
-            sleep(DEFAULT_SLEEP_TIME)
-            print("Just be more accurate next time")
-            sleep(DEFAULT_SLEEP_TIME)
+            choice = int(input("So... What will You choose? (Enter a number) ")) 
+            #ENDING: ANSWER
+            if choice == 1:
+                print("You chose... MANUAL OVERRIDE")
+                sleep(DEFAULT_SLEEP_TIME)
+                if answered_phone:
+                    print("""
+                You activate the manual override.
+
+                The microphone indicator turns red.
+
+                A familiar voice speaks through the transmitter.
+
+                "You're finally here."
+                          """)
+                else:
+                    print("""
+                A voice emerges from the speakers.
+
+                "Who are you?"
+
+                It sounds almost human.
+                          """)
+                sleep(5)
+                print("The next morning, the radio station continues broadcasting as usual.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("Nobody reports anything unusual.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("The shift log contains a new entry.")
+                sleep(5)
+                print("OPERATOR: UNKNOWN")
+                sleep(5)
+                print("STATUS: MISSING")
+                sleep(5)
+                print("Somewhere in the static")
+                sleep(5)
+                print("Your voice")
+                sleep(5)
+                print("Is still waiting for the answer...")
+                print(5)
+                print("You've reached BAD ending: ANSWER")
+                sleep(DEFAULT_SLEEP_TIME)
+            #ENDING: SILENCE
+            elif choice == 2: 
+                print("You take the screwdriver and open the maintenance panel.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("Inside, several cables connect the transmitter to the antenna.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("You locate the main transmission line")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("The moment you begin loosening the connector, the voice becomes louder.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("Wait...")
+                sleep(5)
+                print("You return to the control room and collect your stuff.")
+                print(DEFAULT_SLEEP_TIME)
+                print("The clock above the door finally starts moving again.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("06:00 AM")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("Your shift is over.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("You leave the building without looking back.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("A few days later, the radio station is permanently shut down.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("Nobody evers asks what happened that night.")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("And nobody ever hears that voice again...")
+                sleep(5)
+                print("You've reached a SAFE ending: SILENCE") 
+                sleep(DEFAULT_SLEEP_TIME)
+            else:
+                print("This number is not even in the list...")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("So... What we gonna do with You...?")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("You know...")
+                sleep(DEFAULT_SLEEP_TIME)
+                print("Just be more accurate next time")
+                sleep(DEFAULT_SLEEP_TIME)
     except ValueError:
         print("Bro, U dead.💩")
 
