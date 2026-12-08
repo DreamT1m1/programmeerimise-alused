@@ -8,7 +8,14 @@ sleep(DEFAULT_SLEEP_TIME)
 print("Console adventure · Atmospheric mystery")
 sleep(DEFAULT_SLEEP_TIME)
 
-name = input("May I know Your name? ").capitalize().strip()
+name = input("May I know Your name? ")
+while True:
+    if not name.isalpha():
+        name = input("Name must containt only alphabetic symbols. Reenter: ")
+    else:
+        name = name.capitalize().strip()
+        break
+
 print(".", end="", flush=True)
 sleep(1)
 print(".", end="", flush=True)
@@ -131,7 +138,7 @@ def show_maintance_panel():
 while input("Start the game? (y/n) ") in YES_OPTS:
     print("""
       .---------------------------.
-      |       LAST  CALL          |
+      |       LAST  SHIFT         |
       |                           |
       |      [ 23:47 AM ]         |
       '---------------------------'
